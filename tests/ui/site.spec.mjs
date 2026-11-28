@@ -14,8 +14,9 @@ test('introduction and contact choices are visible on the first screen', async (
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('.hero-intro')).toContainText('više vremena za proveru');
-    for (const selector of ['.hero h1', '.hero-benefit', '.hero .btn.primary', '.hero .text-link', '.hero-phone a']) {
+    await expect(page.locator('.hero h1')).toHaveText(/Završite knjiženje\s*ranije\./);
+    await expect(page.locator('.hero-intro')).toContainText('Budžet+ priprema nalog.');
+    for (const selector of ['.hero h1', '.hero-intro', '.hero .btn.primary', '.hero .text-link', '.hero-phone a']) {
       const box = await page.locator(selector).boundingBox();
       expect(box.y, `${width}: ${selector} starts on screen`).toBeGreaterThanOrEqual(0);
       expect(box.y + box.height, `${width}: ${selector} fits on screen`).toBeLessThanOrEqual(height);
@@ -64,9 +65,13 @@ test('mobile menu, image dialog and solution links work with keyboard', async ({
   const menu = page.getByRole('button', { name: 'Meni' });
   await menu.click(); await expect(menu).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('Escape'); await expect(menu).toBeFocused(); await expect(menu).toHaveAttribute('aria-expanded', 'false');
-  await page.locator('.journal-example summary').click();
-  await page.locator('.zoom-image').click(); await expect(page.locator('dialog')).toBeVisible();
-  await page.keyboard.press('Escape'); await expect(page.locator('dialog')).not.toBeVisible(); await expect(page.locator('.zoom-image')).toBeFocused();
+  const example = page.locator('.hero-journal .zoom-image');
+  await example.focus(); await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('img')).toHaveAttribute('src', /demo-spiri-izvod\.png$/);
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible(); await expect(example).toBeFocused();
   await page.goto('/spiri-izvodi-skole/');
   const advanceLink = page.locator('#avansi > .text-link');
   await advanceLink.focus(); await page.keyboard.press('Enter');
@@ -130,19 +135,42 @@ test('removed overview is absent from pages, links and sitemap', async ({ page }
   expect(await (await page.request.get('/sitemap.xml')).text()).not.toContain('program-za-racunovodstvo-skola');
 });
 
- test('new SPIRI explanation and three workflow links preserve navigation', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('.product-map')).toContainText('Ilustracija toka rada');
-  await expect(page.locator('.product-map')).toContainText('ISKRA');
-  await expect(page.locator('.source-sef')).toContainText('Knjiženje direktno iz programa');
-  await expect(page.locator('.source-spiri')).toContainText('Knjiženje direktno iz programa');
-  await page.locator('.hero .btn.primary').click();
-  await expect(page).toHaveURL(/#video$/);
-  await expect(page.locator('.demo-caption')).toContainText('starije verzije');
-  await page.goBack();
-  for (const slug of ['spiri-izvodi-skole', 'spiri-kumulativno-placanje', 'uplate-ucenika']) {
-    await page.locator(`.everyday-grid a[href="${slug}/"]`).click();
-    await expect(page).toHaveURL(new RegExp(slug + '/$'));
-    await page.goBack();
-  }
-});
+for (const width of [360, 1440]) {
+  test(`homepage examples switch and open the matching procedures at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const cta = page.getByRole('link', { name: 'Pogledajte kako se knjiži' });
+    await cta.click();
+    await expect(page).toHaveURL(/#svakodnevni-poslovi$/);
+    await expect(page.getByRole('heading', { name: 'Šta danas imate da završite?' })).toBeInViewport();
+
+    const workflows = [
+      ['spiri', 'SPIRI izvod', 'spiri-izvodi-skole', 'Otvorite nalog sa stavkama iz izvoda.'],
+      ['fakture', 'E-fakture', 'knjizenje-e-faktura-za-skole', 'Budžet+ knjiži odabrane fakture u nalog.'],
+      ['godina', 'Otvaranje godine', 'zatvaranje-poslovne-godine', 'U novoj godini dobijate nalog početnog stanja.'],
+    ];
+    const first = page.getByRole('radio', { name: 'SPIRI izvod', exact: true });
+    await expect(first).toBeChecked();
+    await first.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('radio', { name: 'E-fakture', exact: true })).toBeChecked();
+    await expect(page.locator('#steps-fakture')).toBeVisible();
+
+    for (const [key, label, slug, result] of workflows) {
+      await page.locator(`label[for="workflow-${key}"]`).click();
+      await expect(page.getByRole('radio', { name: label, exact: true })).toBeChecked();
+      const panel = page.locator(`#steps-${key}`);
+      await expect(panel).toBeVisible();
+      await expect(panel.getByRole('listitem')).toHaveCount(3);
+      await expect(panel).toContainText(result);
+      for (const [other] of workflows.filter(([candidate]) => candidate !== key)) {
+        await expect(page.locator(`#steps-${other}`)).toBeHidden();
+      }
+      await panel.getByRole('link').click();
+      await expect(page).toHaveURL(`/${slug}/#postupak`);
+      await expect(page.locator('#postupak')).toBeInViewport();
+      await page.goto('/#svakodnevni-poslovi');
+    }
+  });
+}

@@ -64,36 +64,58 @@ def render_body():
 <main id="main-content">
 <section class="hero" id="pocetna"><div class="container hero-grid">
   <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> Za računovođe u osnovnim i srednjim školama</p>
-    <h1>Automatsko knjiženje<br><span>za škole.</span></h1>
-    <p class="hero-benefit">SPIRI izvodi, e-fakture i ISKRA obračuni.</p>
-    <div class="hero-intro"><p>Manje prepisivanja, više vremena za proveru. Budžet+ priprema knjiženje, uz kontrole, izveštaje, avanse i osnovna sredstva iz e-fakture.</p></div>
-    <div class="cta-group"><a class="btn primary" href="#video">Pogledajte program u radu <span aria-hidden="true">→</span></a><a class="text-link" href="#kontakt">Dogovorite prezentaciju</a></div>
+    <h1>Završite knjiženje<br><span>ranije.</span></h1>
+    <div class="hero-intro"><p>Izaberite SPIRI izvod ili e-fakture koje želite da knjižite. Budžet+ priprema nalog. Učitajte ISKRA obračun i program ga proknjiži.</p></div>
+    <div class="cta-group"><a class="btn primary" href="#svakodnevni-poslovi">Pogledajte kako se knjiži <span aria-hidden="true">→</span></a><a class="text-link" href="#kontakt">Dogovorite prezentaciju</a></div>
     <p class="hero-phone">Razgovarajte sa autorom: <a href="tel:+381659170989">065 917 0989</a></p>
   </div>
   <div class="trust-strip"><p>Razvija ga <strong>školski računovođa</strong> u saradnji sa kolegama iz struke.</p><p>Koristi ga <strong>više od 50 škola.</strong></p><p>Lokalna instalacija. <strong>Podaci ostaju u ustanovi.</strong></p></div>
-  <figure class="hero-product product-map">
-    <div class="map-heading"><span class="eyebrow">Manje ponovnog unosa</span><span class="map-badge">Za školsko računovodstvo</span></div>
-    <div class="map-sources" aria-label="Dokumenti za knjiženje">
-      <div class="source-tile source-spiri"><span class="source-icon" aria-hidden="true">↔</span><strong>SPIRI izvodi</strong><small>Knjiženje direktno iz programa</small></div>
-      <div class="source-tile source-sef"><span class="source-icon" aria-hidden="true">≡</span><strong>E-fakture</strong><small>Knjiženje direktno iz programa</small></div>
-      <div class="source-tile source-iskra"><span class="source-icon" aria-hidden="true">▤</span><strong>ISKRA</strong><small>Učitavanje preuzetog fajla</small></div>
-    </div>
-    <div class="map-connector" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="map-engine"><img src="assets/img/budzet-plus-icon-50.png" width="44" height="44" alt=""><div><strong>Budžet+</strong><span>Automatsko knjiženje</span></div><span class="engine-arrow" aria-hidden="true">↓</span></div>
-    <div class="map-result"><div class="result-check" aria-hidden="true">≡</div><div><strong>Nalog spreman za proveru</strong><p>Vi kontrolišete dokumente i rezultat.</p></div></div>
-    <div class="map-evidence"><a href="spiri-izvodi-skole/#postupak">Stvarni primer naloga <span aria-hidden="true">→</span></a><a href="#video">Video-prikazi programa <span aria-hidden="true">→</span></a></div>
-    <figcaption>Ilustracija toka rada, ne ekran programa.</figcaption>
+  <figure class="hero-product hero-journal" id="primer-knjizenja">
+    <div class="product-label"><span>Primer knjiženja</span><span>Demonstracioni podaci</span></div>
+    <a class="zoom-image" href="assets/img/demo-spiri-izvod.png">
+      <img src="assets/img/demo-spiri-izvod.png" alt="Otvorite ceo prikaz naloga iz SPIRI izvoda" width="4032" height="1296" fetchpriority="high">
+      <span class="hero-zoom-text" aria-hidden="true">Uvećajte nalog <span>↗</span></span>
+    </a>
+    <figcaption><span>Izaberete izvod. Budžet+ napravi nalog.</span></figcaption>
   </figure>
 </div></section>
 
 <section class="section everyday-section" id="svakodnevni-poslovi"><div class="container">
-  <div class="section-heading"><div><p class="eyebrow">Manje ponovnog unosa</p><h2>Izvodi, plaćanja i uplate učenika.</h2></div><p>Tri konkretna posla. Podaci se koriste tamo gde su već uneti, a vi proveravate rezultat.</p></div>
-  <div class="everyday-grid">
-    <article><span class="section-number">01 / KNJIŽENJE</span><h3>SPIRI izvodi bez ručnog preuzimanja</h3><p>Izaberite izvod direktno u programu i pokrenite knjiženje u novi ili postojeći nalog.</p><a class="text-link" href="spiri-izvodi-skole/">Pogledajte postupak →</a></article>
-    <article><span class="section-number">02 / PLAĆANJA</span><h3>Više e-faktura, jedan fajl za SPIRI</h3><p>Od izabranih e-faktura pripremite fajl za kumulativno plaćanje. Proverite ga i učitajte u SPIRI, gde se plaćanje završava.</p><a class="text-link" href="spiri-kumulativno-placanje/">Kako se priprema fajl →</a></article>
-    <article><span class="section-number">03 / UČENICI</span><h3>Uplate iz izvoda u evidenciju učenika</h3><p>Proverite predloženu raspodelu uplata i potvrdite. Zaduženja i uplate pregledajte po učeniku, odeljenju i aktivnosti.</p><a class="text-link" href="uplate-ucenika/">Pogledajte evidenciju →</a></article>
+  <div class="section-heading">
+    <div><p class="eyebrow">Budžet+ na konkretnom primeru</p><h2>Šta danas imate da završite?</h2></div>
+    <p>Izaberite posao i pogledajte kako izgleda u programu.</p>
   </div>
-  <details class="journal-example"><summary>Pogledajte primer naloga iz SPIRI izvoda</summary><figure><a class="zoom-image" href="assets/img/demo-spiri-izvod.png"><img src="assets/img/demo-spiri-izvod.png" alt="Primer naloga sa knjiženjem SPIRI izvoda, prikazan u celini" width="4032" height="1296" loading="lazy"></a><figcaption>Stvarni prikaz iz programa sa demonstracionim podacima. Kliknite za uvećanje. Izgled zavisi od verzije.</figcaption></figure></details>
+  <fieldset class="workflows" aria-label="Izaberite računovodstveni posao">
+    <input class="workflow-choice" type="radio" name="homepage-workflow" id="workflow-spiri" checked><label for="workflow-spiri">SPIRI izvod</label>
+    <input class="workflow-choice" type="radio" name="homepage-workflow" id="workflow-fakture"><label for="workflow-fakture">E-fakture</label>
+    <input class="workflow-choice" type="radio" name="homepage-workflow" id="workflow-godina"><label for="workflow-godina">Otvaranje godine</label>
+    <div class="workflow-examples">
+      <div class="workflow-panel" id="steps-spiri">
+        <ol class="workflow-steps">
+          <li><strong>1. Od čega krećete</strong>Izaberite period i izvod u Budžet+.</li>
+          <li><strong>2. Šta uradite</strong>Pokrenite knjiženje u novi ili postojeći nalog.</li>
+          <li><strong>3. Šta dobijete</strong>Otvorite nalog sa stavkama iz izvoda.</li>
+        </ol>
+        <a class="text-link" href="spiri-izvodi-skole/#postupak">Pogledajte nalog iz SPIRI izvoda <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="workflow-panel" id="steps-fakture">
+        <ol class="workflow-steps">
+          <li><strong>1. Od čega krećete</strong>Otvorite e-fakture iz SEF-a u Budžet+.</li>
+          <li><strong>2. Šta uradite</strong>Označite fakture, izaberite nalog i pokrenite knjiženje.</li>
+          <li><strong>3. Šta dobijete</strong>Budžet+ knjiži odabrane fakture u nalog.</li>
+        </ol>
+        <a class="text-link" href="knjizenje-e-faktura-za-skole/#postupak">Pogledajte knjiženje e-faktura <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="workflow-panel" id="steps-godina">
+        <ol class="workflow-steps">
+          <li><strong>1. Od čega krećete</strong>Krenite od završnih knjiženja u tekućoj godini.</li>
+          <li><strong>2. Šta uradite</strong>Zatvorite prihode i rashode, pa pokrenite prenos salda.</li>
+          <li><strong>3. Šta dobijete</strong>U novoj godini dobijate nalog početnog stanja.</li>
+        </ol>
+        <a class="text-link" href="zatvaranje-poslovne-godine/#postupak">Pogledajte zatvaranje godine i prenos salda <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </fieldset>
 </div></section>
 
 <section class="section capabilities-section" id="mogucnosti"><div class="container" id="resenja"><div class="section-heading"><div><p class="eyebrow">Računovodstvo škole na jednom mestu</p><h2>Poslovi koje obavljate u Budžet+ programu</h2></div></div><div class="capabilities">{module_html}</div></div></section>
