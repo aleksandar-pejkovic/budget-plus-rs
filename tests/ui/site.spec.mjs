@@ -146,9 +146,9 @@ for (const width of [360, 1440]) {
     await expect(page.getByRole('heading', { name: 'Šta danas imate da završite?' })).toBeInViewport();
 
     const workflows = [
-      ['spiri', 'SPIRI izvod', 'spiri-izvodi-skole', 'Otvorite nalog sa stavkama iz izvoda.'],
+      ['spiri', 'SPIRI izvod', 'spiri-izvodi-skole', 'Budžet+ proknjiži stavke izvoda.'],
       ['fakture', 'E-fakture', 'knjizenje-e-faktura-za-skole', 'Budžet+ knjiži odabrane fakture u nalog.'],
-      ['godina', 'Otvaranje godine', 'zatvaranje-poslovne-godine', 'U novoj godini dobijate nalog početnog stanja.'],
+      ['godina', 'Zatvaranje poslovne godine', 'zatvaranje-poslovne-godine', 'Budžet+ pripremi završna knjiženja.'],
     ];
     const first = page.getByRole('radio', { name: 'SPIRI izvod', exact: true });
     await expect(first).toBeChecked();
@@ -164,6 +164,12 @@ for (const width of [360, 1440]) {
       await expect(panel).toBeVisible();
       await expect(panel.getByRole('listitem')).toHaveCount(3);
       await expect(panel).toContainText(result);
+      if (key === 'spiri') {
+        await expect(panel).not.toContainText(/period/i);
+        await expect(panel).toContainText('Kliknite na „Proknjiži“.');
+      }
+      if (key === 'godina') await expect(panel).toContainText('Kliknite da pokrenete zatvaranje.');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       for (const [other] of workflows.filter(([candidate]) => candidate !== key)) {
         await expect(page.locator(`#steps-${other}`)).toBeHidden();
       }
