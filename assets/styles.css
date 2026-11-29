@@ -125,3 +125,22 @@ body:has(#installation-scheduling-target){--gm3-sys-color-on-primary:#fff;--gm3-
 @media(max-width:700px){.product-map{padding:20px;transform:none}.map-heading{margin-bottom:20px}.map-badge{display:none}.map-sources{gap:8px}.source-tile{padding:12px 8px;min-height:154px}.source-tile strong{font-size:12px}.source-tile small{font-size:10px}.source-icon{width:29px;height:32px}.map-result{padding:18px 13px}.map-result strong{font-size:16px}.map-evidence{gap:8px}.map-evidence a{font-size:10px}.map-engine strong{font-size:23px}}
 
 .map-connector{position:relative;border-left:1px solid #9bb4d4;border-right:1px solid #9bb4d4}.map-connector span{display:none}.map-connector::after{content:'';position:absolute;top:0;left:50%;height:35px;border-left:1px solid #9bb4d4}
+
+/* The home demo uses captures of the real Budžet+ interface. */
+.hero-demo-frame{position:relative}
+.hero-demo-overlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;border:1px solid #d7e5ef;border-radius:8px;background:linear-gradient(150deg,#f7fbfd,#ecf6f8)}
+.hero-demo-overlay[hidden],.hero-demo-replay[hidden]{display:none}
+.hero-demo-scene{display:none;height:100%;align-content:center;justify-items:center;gap:10px;padding:12px}
+.hero-demo-scene p{font-size:clamp(13px,2vw,16px);font-weight:700;color:#13465b;text-align:center;margin:0}
+.hero-demo-overlay[data-phase="izvod"] [data-scene="izvod"],.hero-demo-overlay[data-phase="klik"] [data-scene="klik"],.hero-demo-overlay[data-phase="nalog"] [data-scene="nalog"]{display:grid;animation:hero-demo-in .18s ease-out both}
+.hero-journal .hero-demo-scene img{display:block;width:auto;max-width:100%;height:auto;max-height:128px;aspect-ratio:auto;object-fit:contain;object-position:center;background:#fff}
+.hero-journal .hero-demo-scene[data-scene="klik"] img{width:112px;border:2px solid #118578;box-shadow:0 0 0 4px #bae4df}
+.hero-journal figcaption{align-items:center;gap:10px;min-height:56px}
+.hero-demo-replay{flex:none;background:transparent;border:0;color:#075985;cursor:pointer;font:inherit;font-weight:650;min-height:36px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.hero-demo-replay:focus-visible{outline:2px solid #075985;outline-offset:3px;border-radius:2px}
+@keyframes hero-demo-in{from{opacity:.55}to{opacity:1}}
+@media(max-width:440px){.hero-journal figcaption{flex-wrap:wrap;gap:0}.hero-journal .hero-demo-scene img{max-height:125px}}
+@media(prefers-reduced-motion:reduce){.hero-demo-overlay,.hero-demo-replay{display:none!important}}
+/* Focus on the account, date and status; the next scene shows the actual button. */
+.hero-demo-crop{position:relative;width:min(100%,450px);aspect-ratio:720/129;overflow:hidden;border:1px solid #d7e5ef;border-radius:7px;background:#fff}
+.hero-journal .hero-demo-crop img{position:absolute;top:0;left:0;width:250%;max-width:none;max-height:none;border:0;border-radius:0}
