@@ -47,16 +47,13 @@
 /* Google Calendar's supplied widget expects these theme variables on its host. */
 body:has(#installation-scheduling-target){--gm3-sys-color-on-primary:#fff;--gm3-sys-color-surface:#fff}
 @media(max-width:700px){body:has(#installation-scheduling-target) .hur54b{padding:72px 16px 16px}body:has(#installation-scheduling-target) .Xfsokf{right:16px}}
-.hero-grid{grid-template-areas:"copy product" "trust trust";grid-template-columns:1.15fr 1fr;column-gap:42px;row-gap:0}
+.hero-grid{grid-template-areas:"copy product";grid-template-columns:1.15fr 1fr;column-gap:42px;row-gap:0}
 .hero h1{max-width:12ch;color:var(--accent);font-size:clamp(44px,5.2vw,72px);line-height:1.04;letter-spacing:-.045em}
 .hero-intro{margin:16px 0 24px;font-size:16px;line-height:1.6}
 .hero-intro p+p{margin-top:12px}
 .hero-benefit{margin:20px 0 0;color:var(--ink);font-size:20px;font-weight:600;line-height:1.45}
 .hero-phone{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;margin-top:10px;font-size:14px}
 .hero-phone a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
-.trust-strip{grid-area:trust;display:grid;grid-template-columns:1.2fr .85fr 1.15fr;gap:28px;margin-top:36px;padding-block:22px;border-block:1px solid var(--line)}
-.trust-strip p{margin:0;font-size:14px;line-height:1.6}
-.trust-strip strong{color:var(--ink);font-weight:600}
 .capabilities-section{padding-block:64px}
 .capabilities-section .section-heading{margin-bottom:32px;max-width:700px}
 .capabilities{border-top:1px solid var(--line)}
@@ -65,8 +62,8 @@ body:has(#installation-scheduling-target){--gm3-sys-color-on-primary:#fff;--gm3-
 .capability p{margin-top:8px;font-size:15px;line-height:1.55;max-width:62ch}
 .capability-links{display:flex;flex-wrap:wrap;align-content:center;gap:0 20px}
 .capability-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:960px){.hero-grid{column-gap:28px}.trust-strip{gap:20px}.capability{gap:28px}}
-@media(max-width:700px){.brand img{width:154px;height:42px}.hero{padding-top:20px}.hero h1{font-size:clamp(38px,10vw,52px)}.hero .eyebrow{max-width:none;margin-bottom:12px}.hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "trust" "product";gap:24px}.hero-intro{font-size:16px;margin:16px 0 20px;line-height:1.6}.hero-benefit{font-size:18px;margin:16px 0 0}.hero-product{margin:0}.trust-strip{grid-template-columns:1fr;gap:10px;margin-top:0;padding-block:18px}.capabilities-section{padding-block:44px}.capability{grid-template-columns:1fr;gap:10px;padding-block:20px}.capability-links{gap:0 18px}.capabilities-section h2{font-size:30px}}
+@media(max-width:960px){.hero-grid{column-gap:28px}.capability{gap:28px}}
+@media(max-width:700px){.brand img{width:154px;height:42px}.hero{padding-top:20px}.hero h1{font-size:clamp(38px,10vw,52px)}.hero .eyebrow{max-width:none;margin-bottom:12px}.hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "product";gap:24px}.hero-intro{font-size:16px;margin:16px 0 20px;line-height:1.6}.hero-benefit{font-size:18px;margin:16px 0 0}.hero-product{margin:0}.capabilities-section{padding-block:44px}.capability{grid-template-columns:1fr;gap:10px;padding-block:20px}.capability-links{gap:0 18px}.capabilities-section h2{font-size:30px}}
 
 #knjizenje .capability-copy p+p{margin-top:16px}
 #knjizenje .capability-copy strong{color:var(--ink)}
@@ -99,7 +96,7 @@ body:has(#installation-scheduling-target){--gm3-sys-color-on-primary:#fff;--gm3-
 .journal-example summary{cursor:pointer;padding:18px 0;font-size:15px;color:var(--accent);font-weight:600}
 .journal-example figure{padding-bottom:24px}.journal-example img{width:100%;border:1px solid var(--line);border-radius:8px}
 .journal-example figcaption{font-size:12px;color:var(--muted);margin-top:10px}
-@media(max-width:700px){.hero h1{font-size:38px;max-width:16ch}.hero-benefit{font-size:18px}.hero-grid{grid-template-areas:"copy" "product" "trust";gap:26px}.spiri-workflow{padding:24px}.everyday-grid{grid-template-columns:1fr;gap:30px}.everyday-section{padding-block:44px}.everyday-grid h3{max-width:none}.spiri-steps li{padding:18px 0}.trust-strip{margin-top:0}.hero-phone{font-size:13px}}
+@media(max-width:700px){.hero h1{font-size:38px;max-width:16ch}.hero-benefit{font-size:18px}.hero-grid{grid-template-areas:"copy" "product";gap:26px}.spiri-workflow{padding:24px}.everyday-grid{grid-template-columns:1fr;gap:30px}.everyday-section{padding-block:44px}.everyday-grid h3{max-width:none}.spiri-steps li{padding:18px 0}.hero-phone{font-size:13px}}
 
 /* Three supported source documents, one clear outcome. Not a simulated app screen. */
 .document-sources{padding:22px 0 0;list-style:none;display:grid;gap:12px}

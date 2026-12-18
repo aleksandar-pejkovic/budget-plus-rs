@@ -46,10 +46,9 @@ def render_body():
   <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> Za računovođe u osnovnim i srednjim školama</p>
     <h1>Završite knjiženje<br><span>ranije.</span></h1>
     <div class="hero-intro"><p>Izaberite SPIRI izvod ili e-fakture koje želite da knjižite. Budžet+ priprema nalog. Učitajte ISKRA obračun i program ga proknjiži.</p></div>
-    <div class="cta-group"><a class="btn primary" href="tel:+381659170989">Pozovite nas <span aria-hidden="true">→</span></a><a class="text-link" href="mailto:aleksandar.pejkovic@budzetplus.rs">Pošaljite email</a></div>
+    <div class="cta-group"><a class="btn primary" href="tel:+381659170989">Pozovite nas <span aria-hidden="true">→</span></a></div>
     <p class="hero-phone"><a href="#kontakt">Kontakt forma</a></p>
   </div>
-  <div class="trust-strip"><p>Razvija ga <strong>školski računovođa</strong> u saradnji sa kolegama iz struke.</p><p>Koristi ga <strong>više od 50 škola.</strong></p><p>Lokalna instalacija. <strong>Podaci ostaju u ustanovi.</strong></p></div>
   <figure class="hero-product hero-journal" id="primer-knjizenja">
     <div class="product-label"><span>Primer knjiženja</span><span>Demonstracioni podaci</span></div>
     <div class="hero-demo-frame">
@@ -57,22 +56,8 @@ def render_body():
         <img src="assets/img/demo-spiri-izvod.png" alt="Otvorite ceo prikaz naloga iz SPIRI izvoda" width="4032" height="1296" fetchpriority="high">
         <span class="hero-zoom-text" aria-hidden="true">Uvećajte nalog <span>↗</span></span>
       </a>
-      <div class="hero-demo-overlay" aria-hidden="true" hidden>
-        <div class="hero-demo-scene" data-scene="izvod">
-          <p>1. Izaberite izvod</p>
-          <div class="hero-demo-crop"><img data-src="assets/img/spiri-izbor.png" alt="" width="1800" height="129"></div>
-        </div>
-        <div class="hero-demo-scene" data-scene="klik">
-          <p>2. Kliknite na „Proknjiži“</p>
-          <img data-src="assets/img/spiri-dugme.png" alt="" width="164" height="78">
-        </div>
-        <div class="hero-demo-scene" data-scene="nalog">
-          <p>3. Otvorite nalog</p>
-          <img data-src="assets/img/spiri-potvrda.png" alt="" width="768" height="258">
-        </div>
-      </div>
     </div>
-    <figcaption><span>Izaberite izvod, kliknite na „Proknjiži“ i otvorite nalog.</span><button class="hero-demo-replay" type="button" hidden>Pogledajte ponovo</button></figcaption>
+    <figcaption><span>Izaberite izvod, kliknite na „Proknjiži“ i otvorite nalog.</span></figcaption>
   </figure>
 </div></section>
 
@@ -104,7 +89,6 @@ def render_body():
 <section class="privacy-section" id="privatnost"><div class="container"><details><summary>Privatnost i obrada podataka</summary><div><p>Alpeon Softver koristi podatke koje unesete da odgovori na upit i dogovori razgovor. Slanjem forme ne prijavljujete se na marketinšku listu.</p><p>Prijava se obrađuje preko Cloudflare servisa i prosleđuje na naš poslovni email. Ne formiramo posebnu bazu prijava na sajtu. Cloudflare Turnstile služi za zaštitu forme od neželjenih zahteva.</p><p>Za pitanja o vašim podacima i zahtev za brisanje prepiske pišite na <a href="mailto:aleksandar.pejkovic@budzetplus.rs">aleksandar.pejkovic@budzetplus.rs</a>. Sajt koristi Google Analytics za statistiku poseta; sadržaj forme ne šaljemo u analitiku.</p></div></details></div></section>
 </main>{footer()}
 <script src="assets/contact-config.js"></script><script src="assets/contact.js" type="module"></script>
-<script src="assets/hero-demo.js" defer></script>
 </body></html>'''
 
 
