@@ -167,8 +167,8 @@ export async function handleContact(request: Request, env: Env, verifyFetch: typ
   const token = (raw as { token?: unknown }).token;
   if (!await verifyTurnstile(token, env, clientIp, verifyFetch)) return reply(403, { ok: false, code: 'verification' });
 
-  const title = data.kind === 'presentation' ? 'Prijava za Budžet+ prezentaciju' : 'Pitanje o programu Budžet+';
-  const text = [title, '', `Ime i prezime: ${data.name}`, `Škola: ${data.org}`, `JBKJS: ${data.jbkjs}`, `Email: ${data.email}`, `Telefon: ${data.phone || 'Nije naveden'}`, `Stranica: ${data.source || '/'}`, '', data.message || 'Bez dodatne napomene.'].join('\n');
+  const title = data.kind === 'presentation' ? 'Upit za kratak razgovor o programu Budžet+' : 'Pitanje o programu Budžet+';
+  const text = [title, '', `Ime i prezime: ${data.name || 'Nije navedeno'}`, `Škola: ${data.org}`, `JBKJS: ${data.jbkjs || 'Nije naveden'}`, `Email: ${data.email}`, `Telefon: ${data.phone || 'Nije naveden'}`, `Stranica: ${data.source || '/'}`, '', data.message || 'Bez dodatne napomene.'].join('\n');
   try {
     // Await acceptance by the email service. Never report delivery to an inbox.
     await sendMail(env, {

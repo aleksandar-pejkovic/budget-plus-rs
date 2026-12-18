@@ -55,14 +55,12 @@ DETAILS = {'knjizenje-e-faktura-za-skole': {'how': 'Preuzmite e-fakture iz SEF-a
                                 'iz postojećih knjiženja. Preuzeti dokument učitajte na ORIS portal i '
                                 'pregledajte rezultat.',
                              'media': [{'file': 'demo-oris-priprema.png', 'alt': 'Izbor septembra 2026. i dugme za preuzimanje dokumenta za ORIS', 'width': 944, 'height': 750, 'caption': 'Izbor meseca i godine za pripremu ORIS dokumenta. Demonstracioni podaci. Izgled zavisi od verzije.', 'compact': True}]},
- 'obrazac-5-ispfi': {'how': 'Izaberite period i podatke izveštaja, a program priprema Obrazac 5 iz '
-                            'postojećih knjiženja. Preuzmite JSON dokument i učitajte ga u ISPFI, gde '
-                            'pregledate rezultat.',
+ 'obrazac-5-ispfi': {'how': 'Za Obrazac IB izaberite period i preuzmite fajl za ISPFI. Za godišnji finansijski izveštaj u meniju Izveštaji → Obrazac BS izaberite godinu, preuzmite posebno Aktivu i Pasivu i učitajte oba fajla u ISPFI. Uporedite kolonu za prethodnu godinu sa odobrenim bilansom stanja i dopunite šta nedostaje.',
                        'media': [{'file': 'uputstvo-obrazac-5.png',
                                   'alt': 'Izbor perioda i podataka izveštaja sa dugmetom Preuzmi Obrazac 5',
                                   'width': 672,
                                   'height': 599,
-                                  'caption': 'Priprema Obrasca 5 za ISPFI. Demonstracioni podaci. Izgled zavisi od verzije.'}]},
+                                  'caption': 'Stariji prikaz pripreme Obrasca IB, u tadašnjem meniju označenog kao Obrazac 5. Slika ne prikazuje Obrazac BS.'}]},
  'izvrsenje-budzeta-skola': {'how': 'Učitajte Excel plan preuzet iz IFISUP-a i izaberite period za pregled. '
                                     'Budžet+ prikazuje plan i realizaciju iz evidentiranih podataka, uz '
                                     'odstupanja i grafikone koji olakšavaju praćenje budžeta.',

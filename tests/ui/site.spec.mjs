@@ -25,15 +25,15 @@ test('introduction and contact choices are visible on the first screen', async (
   }
 });
 
-test('mobile presentation link shows the first field before alternative contacts', async ({ page }) => {
+test('mobile conversation link shows the first field before alternative contacts', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const [width, height] of [[360, 800], [390, 844]]) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('.hero .text-link').click();
+    await page.locator('.hero-phone a').click();
     await expect(page).toHaveURL(/#kontakt$/);
-    await expect(page.locator('#contact-name')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#contact-org')).toBeInViewport({ ratio: 1 });
     const form = await page.locator('#contact-form').boundingBox();
     const contacts = await page.locator('.contact-direct').boundingBox();
     expect(contacts.y).toBeGreaterThanOrEqual(form.y + form.height);
@@ -88,17 +88,19 @@ test('form validation, accepted submission, retry and mode switch', async ({ pag
   await page.route('https://challenges.cloudflare.com/**', route => route.fulfill({ contentType: 'application/javascript', body: "window.turnstile={render:(s,o)=>{window.testWidget=o;o.callback('fresh');return 'widget';},reset:()=>window.testWidget.callback('fresh')};window.budzetTurnstileReady();" }));
   let calls = 0; let success = false;
   await page.route('https://api.budzetplus.rs/contact', async route => {
-    calls++; const data = route.request().postDataJSON(); expect(data.jbkjs).toBe('00123');
+    calls++; const data = route.request().postDataJSON(); expect(data).toMatchObject({org:'Demo škola',email:'demo@example.com',name:'',jbkjs:'',source:'/oris-izvoz-za-skole/'});
     await route.fulfill({ status: success ? 200 : 503, contentType: 'application/json', body: JSON.stringify({ ok: success }) });
   });
-  await page.goto('/#kontakt');
+  await page.goto('/oris-izvoz-za-skole/');
+  await page.locator('.landing-cta a').click();
+  await expect(page).toHaveURL(/\?tema=oris-izvoz-za-skole#kontakt$/);
   const form = page.locator('#contact-form');
-  await form.getByRole('button', { name: 'Prijavite se za prezentaciju' }).click();
-  await expect(page.locator('#contact-name')).toHaveAttribute('aria-invalid', 'true'); expect(calls).toBe(0);
-  await page.locator('#contact-name').fill('Demo korisnik'); await page.locator('#contact-org').fill('Demo škola');
-  await page.locator('#contact-jbkjs').fill('00123'); await page.locator('#contact-email').fill('demo@example.com');
+  await form.getByRole('button', { name: 'Pošaljite upit' }).click();
+  await expect(page.locator('#contact-org')).toHaveAttribute('aria-invalid', 'true'); expect(calls).toBe(0);
+await page.locator('#contact-org').fill('Demo škola');
+await page.locator('#contact-email').fill('demo@example.com');
   await page.locator('#contact-message').fill('Sačuvana napomena');
-  await form.getByRole('button', { name: 'Prijavite se za prezentaciju' }).click();
+  await form.getByRole('button', { name: 'Pošaljite upit' }).click();
   await expect(form.locator('.form-feedback')).toHaveAttribute('data-state', 'error');
   await expect(page.locator('#contact-message')).toHaveValue('Sačuvana napomena');
   await page.locator('.form-mode-switch').click(); await expect(page.locator('#contact-message')).toHaveValue('Sačuvana napomena');
@@ -115,11 +117,11 @@ test('local preview validates without contacting production or Turnstile', async
   await page.goto('/#kontakt');
   const form = page.locator('#contact-form');
   await expect(form.locator('.form-feedback')).toContainText('Lokalni pregled');
-  await page.locator('#contact-name').fill('Demo korisnik');
+
   await page.locator('#contact-org').fill('Demo škola');
-  await page.locator('#contact-jbkjs').fill('00123');
+
   await page.locator('#contact-email').fill('demo@example.com');
-  await form.getByRole('button', { name: 'Prijavite se za prezentaciju' }).click();
+  await form.getByRole('button', { name: 'Pošaljite upit' }).click();
   await expect(form.locator('.form-feedback')).toContainText('Podaci su ispravni.');
   await expect(page.locator('#contact-email')).toHaveValue('demo@example.com');
   expect(requests).toEqual([]);
@@ -136,50 +138,25 @@ test('removed overview is absent from pages, links and sitemap', async ({ page }
 });
 
 for (const width of [360, 1440]) {
-  test(`homepage examples switch and open the matching procedures at ${width}px`, async ({ page }) => {
+  test(`homepage offers three primary workflows at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const cta = page.getByRole('link', { name: 'Pogledajte kako se knjiži' });
-    await cta.click();
-    await expect(page).toHaveURL(/#svakodnevni-poslovi$/);
-    await expect(page.getByRole('heading', { name: 'Šta danas imate da završite?' })).toBeInViewport();
-
-    const workflows = [
-      ['spiri', 'SPIRI izvod', 'spiri-izvodi-skole', 'Budžet+ proknjiži stavke izvoda.'],
-      ['fakture', 'E-fakture', 'knjizenje-e-faktura-za-skole', 'Budžet+ knjiži odabrane fakture u nalog.'],
-      ['godina', 'Zatvaranje poslovne godine', 'zatvaranje-poslovne-godine', 'Budžet+ pripremi završna knjiženja.'],
-    ];
-    const first = page.getByRole('radio', { name: 'SPIRI izvod', exact: true });
-    await expect(first).toBeChecked();
-    await first.focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(page.getByRole('radio', { name: 'E-fakture', exact: true })).toBeChecked();
-    await expect(page.locator('#steps-fakture')).toBeVisible();
-
-    for (const [key, label, slug, result] of workflows) {
-      await page.locator(`label[for="workflow-${key}"]`).click();
-      await expect(page.getByRole('radio', { name: label, exact: true })).toBeChecked();
-      const panel = page.locator(`#steps-${key}`);
-      await expect(panel).toBeVisible();
-      await expect(panel.getByRole('listitem')).toHaveCount(3);
-      await expect(panel).toContainText(result);
-      if (key === 'spiri') {
-        await expect(panel).not.toContainText(/period/i);
-        await expect(panel).toContainText('Kliknite na „Proknjiži“.');
-      }
-      if (key === 'godina') await expect(panel).toContainText('Kliknite da pokrenete zatvaranje.');
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      for (const [other] of workflows.filter(([candidate]) => candidate !== key)) {
-        await expect(page.locator(`#steps-${other}`)).toBeHidden();
-      }
-      await panel.getByRole('link').click();
-      await expect(page).toHaveURL(`/${slug}/#postupak`);
-      await expect(page.locator('#postupak')).toBeInViewport();
-      await page.goto('/#svakodnevni-poslovi');
-    }
+    const cards = page.locator('#mogucnosti .capability');
+    await expect(cards.locator('h3')).toHaveText(['Knjiženje', 'Plaćanje', 'Izveštaji']);
+    await expect(page.locator('.more-solutions a')).toHaveCount(4);
+    await expect(page.locator('#demo-video, #contact-jbkjs')).toHaveCount(0);
+    await expect(page.locator('#contact-form [required]')).toHaveCount(2);
+    await page.locator('#izvestaji a[href="oris-izvoz-za-skole/"]').click();
+    await expect(page).toHaveURL(/oris-izvoz-za-skole\/$/);
   });
 }
+
+test('no public page links to installation booking', async ({ page }) => {
+  for (const path of pages) {
+    await page.goto(path);
+    await expect(page.locator('a[href*="calendar.google.com"], [src*="installation-scheduling"]')).toHaveCount(0);
+  }
+});
 
 test('homepage runs the real SPIRI example once, then leaves zoom and replay available', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 820 });
