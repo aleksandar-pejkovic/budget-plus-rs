@@ -19,6 +19,7 @@ test('introduction and contact choices are visible on the first screen', async (
     await expect(page.locator('.hero .cta-group a[href^="mailto:"]')).toHaveCount(0);
     await expect(page.locator('.hero .cta-group a[href^="tel:"]')).toHaveCount(1);
     await expect(page.locator('.hero-phone a')).toHaveAttribute('href', '#kontakt');
+    await expect(page.locator('.trust-strip')).toHaveCount(0);
     for (const selector of ['.hero h1', '.hero-intro', '.hero .btn.primary', '.hero-phone a']) {
       const box = await page.locator(selector).boundingBox();
       expect(box.y, `${width}: ${selector} starts on screen`).toBeGreaterThanOrEqual(0);
