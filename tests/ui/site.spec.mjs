@@ -160,35 +160,21 @@ test('no public page links to installation booking', async ({ page }) => {
   }
 });
 
-test('homepage runs the real SPIRI example once, then leaves zoom and replay available', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 820 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  const demo = page.locator('#primer-knjizenja');
-  const overlay = demo.locator('.hero-demo-overlay');
-  await demo.scrollIntoViewIfNeeded();
-  await expect(overlay).toHaveAttribute('data-phase', 'izvod');
-  await expect(overlay).toHaveAttribute('data-phase', 'klik');
-  await expect(overlay).toHaveAttribute('data-phase', 'nalog');
-  await expect(overlay).toBeHidden();
-  await expect(demo.getByRole('link', { name: /ceo prikaz naloga/ })).toBeVisible();
-  await demo.getByRole('button', { name: 'Pogledajte ponovo' }).click();
-  await expect(overlay).toHaveAttribute('data-phase', 'izvod');
-  await demo.getByRole('button', { name: 'Zaustavite prikaz' }).click();
-  await expect(overlay).toBeHidden();
-  await demo.getByRole('link', { name: /ceo prikaz naloga/ }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-});
-
-test('homepage leaves a static journal when motion is reduced or JavaScript is off', async ({ browser, baseURL }) => {
-  for (const opts of [{ reducedMotion: 'reduce' }, { javaScriptEnabled: false }]) {
+test('homepage shows one static journal without animation or replay', async ({ browser, baseURL }) => {
+  for (const opts of [
+    { viewport: { width: 390, height: 820 }, reducedMotion: 'no-preference' },
+    { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' },
+    { viewport: { width: 390, height: 820 }, javaScriptEnabled: false },
+  ]) {
     const context = await browser.newContext({ ...opts, baseURL });
     try {
       const page = await context.newPage();
       await page.goto('/');
       const demo = page.locator('#primer-knjizenja');
-      await expect(demo.locator('.hero-demo-overlay')).toBeHidden();
-      await expect(demo.locator('.hero-demo-replay')).toBeHidden();
+      await expect(demo.locator('img')).toHaveCount(1);
+      await expect(demo.locator('img')).toHaveAttribute('src', 'assets/img/demo-spiri-izvod.png');
+      await expect(demo.locator('.hero-demo-overlay, .hero-demo-replay, video')).toHaveCount(0);
+      await expect(page.locator('script[src$="hero-demo.js"]')).toHaveCount(0);
       const link = demo.getByRole('link', { name: /ceo prikaz naloga/ });
       await expect(link).toBeVisible();
       await expect(link).toHaveAttribute('href', 'assets/img/demo-spiri-izvod.png');

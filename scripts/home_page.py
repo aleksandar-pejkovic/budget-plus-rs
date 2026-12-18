@@ -56,22 +56,8 @@ def render_body():
         <img src="assets/img/demo-spiri-izvod.png" alt="Otvorite ceo prikaz naloga iz SPIRI izvoda" width="4032" height="1296" fetchpriority="high">
         <span class="hero-zoom-text" aria-hidden="true">Uvećajte nalog <span>↗</span></span>
       </a>
-      <div class="hero-demo-overlay" aria-hidden="true" hidden>
-        <div class="hero-demo-scene" data-scene="izvod">
-          <p>1. Izaberite izvod</p>
-          <div class="hero-demo-crop"><img data-src="assets/img/spiri-izbor.png" alt="" width="1800" height="129"></div>
-        </div>
-        <div class="hero-demo-scene" data-scene="klik">
-          <p>2. Kliknite na „Proknjiži“</p>
-          <img data-src="assets/img/spiri-dugme.png" alt="" width="164" height="78">
-        </div>
-        <div class="hero-demo-scene" data-scene="nalog">
-          <p>3. Otvorite nalog</p>
-          <img data-src="assets/img/spiri-potvrda.png" alt="" width="768" height="258">
-        </div>
-      </div>
     </div>
-    <figcaption><span>Izaberite izvod, kliknite na „Proknjiži“ i otvorite nalog.</span><button class="hero-demo-replay" type="button" hidden>Pogledajte ponovo</button></figcaption>
+    <figcaption><span>Izaberite izvod, kliknite na „Proknjiži“ i otvorite nalog.</span></figcaption>
   </figure>
 </div></section>
 
@@ -103,7 +89,6 @@ def render_body():
 <section class="privacy-section" id="privatnost"><div class="container"><details><summary>Privatnost i obrada podataka</summary><div><p>Alpeon Softver koristi podatke koje unesete da odgovori na upit i dogovori razgovor. Slanjem forme ne prijavljujete se na marketinšku listu.</p><p>Prijava se obrađuje preko Cloudflare servisa i prosleđuje na naš poslovni email. Ne formiramo posebnu bazu prijava na sajtu. Cloudflare Turnstile služi za zaštitu forme od neželjenih zahteva.</p><p>Za pitanja o vašim podacima i zahtev za brisanje prepiske pišite na <a href="mailto:aleksandar.pejkovic@budzetplus.rs">aleksandar.pejkovic@budzetplus.rs</a>. Sajt koristi Google Analytics za statistiku poseta; sadržaj forme ne šaljemo u analitiku.</p></div></details></div></section>
 </main>{footer()}
 <script src="assets/contact-config.js"></script><script src="assets/contact.js" type="module"></script>
-<script src="assets/hero-demo.js" defer></script>
 </body></html>'''
 
 
