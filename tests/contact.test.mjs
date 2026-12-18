@@ -106,7 +106,7 @@ test('email HTML is escaped and no user input enters the subject', async () => {
   const { env, sent } = setup();
   await handleContact(request({ ...valid, message: '<img src=x onerror=alert(1)>' }), env, verified);
   assert.ok(!sent[0].html.includes('<img')); assert.match(sent[0].html, /&lt;img/);
-  assert.equal(sent[0].subject, 'Prijava za Budžet+ prezentaciju');
+  assert.equal(sent[0].subject, 'Upit za kratak razgovor o programu Budžet+');
 });
 
 test('SMTP diagnostics classify failures without exposing private data or changing the public response', async t => {
