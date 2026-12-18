@@ -15,7 +15,7 @@ if (form) {
   let widgetLoading = false;
   const sourceTopic = new URLSearchParams(location.search).get('tema');
   const source = sourceTopic && /^[a-z0-9-]+$/.test(sourceTopic) ? `/${sourceTopic}/` : location.pathname;
-  const label = () => kind === 'presentation' ? 'Prijavite se za prezentaciju ↗' : 'Pošaljite pitanje ↗';
+  const label = () => kind === 'presentation' ? 'Pošaljite upit ↗' : 'Pošaljite pitanje ↗';
   const status = (text, state = 'error') => {
     feedback.textContent = text;
     feedback.dataset.state = state;
@@ -38,9 +38,9 @@ if (form) {
     if (pending) return;
     kind = next;
     const question = kind === 'question';
-    document.getElementById('form-title').textContent = question ? 'Postavite pitanje' : 'Prijava za prezentaciju';
+    document.getElementById('form-title').textContent = question ? 'Postavite pitanje' : 'Dogovorite kratak razgovor';
     document.getElementById('form-description').textContent = question ? 'Napišite šta vas zanima. Odgovorićemo na vaš email.' : 'Unesite podatke škole i email na koji možemo da vam se javimo.';
-    switcher.textContent = question ? 'Želim da se prijavim za prezentaciju' : 'Želim da postavim pitanje';
+    switcher.textContent = question ? 'Želim da dogovorim kratak razgovor' : 'Želim da postavim pitanje';
     document.getElementById('message-label').textContent = question ? 'Vaše pitanje' : 'Napomena (opciono)';
     message.required = question;
     submit.textContent = label();
@@ -51,7 +51,6 @@ if (form) {
   switcher.addEventListener('click', () => setMode(kind === 'question' ? 'presentation' : 'question'));
   document.querySelectorAll('.js-question').forEach(link => link.addEventListener('click', () => { setMode('question'); message.focus({ preventScroll: true }); }));
   document.querySelectorAll('a[href="#kontakt"]:not(.js-question)').forEach(link => link.addEventListener('click', () => setMode('presentation')));
-  form.elements.namedItem('jbkjs').addEventListener('input', event => { event.target.value = event.target.value.replace(/\D/g, '').slice(0, 5); });
   form.addEventListener('input', event => {
     const field = event.target;
     field.removeAttribute('aria-invalid');
@@ -129,7 +128,7 @@ if (form) {
         return;
       }
       form.reset();
-      status(kind === 'presentation' ? 'Hvala! Vaša prijava je prihvaćena. O terminu prezentacije obavestićemo vas emailom.' : 'Hvala! Vaše pitanje je prihvaćeno. Odgovorićemo na navedeni email.', 'success');
+      status(kind === 'presentation' ? 'Hvala! Dobili smo vaš upit. Javićemo vam se na navedeni email da dogovorimo razgovor.' : 'Hvala! Vaše pitanje je prihvaćeno. Odgovorićemo na navedeni email.', 'success');
       feedback.focus({ preventScroll: true });
       if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { lead_type: kind });
     } catch {

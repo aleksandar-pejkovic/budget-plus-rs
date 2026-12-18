@@ -91,7 +91,7 @@ def render_solution(page, base, lastmod, labels):
       <li><a href="../">Početna</a></li><li aria-hidden="true">/</li><li aria-current="page">{esc(h1)}</li>
     </ol></nav>
     <section class="landing-hero"><div class="container landing-hero-grid">
-      <div><p class="landing-kicker">{esc(kicker)}</p><h1>{esc(h1)}</h1><p class="lede">{esc(intro)}</p><a class="btn primary" href="../?tema={esc(slug)}#kontakt">Prijavite se za prezentaciju ↗</a></div>
+      <div><p class="landing-kicker">{esc(kicker)}</p><h1>{esc(h1)}</h1><p class="lede">{esc(intro)}</p><a class="btn primary" href="../?tema={esc(slug)}#kontakt">Dogovorite kratak razgovor ↗</a></div>
       <aside class="landing-summary"><h2>Šta dobijate</h2><ul>{list_items(benefits)}</ul></aside>
     </div></section>
     <div class="container solution-layout"><div class="solution-content">
@@ -101,7 +101,7 @@ def render_solution(page, base, lastmod, labels):
 {media}
       <div class="landing-cta"><h2>Pogledajte Budžet+ u radu</h2>
         <p>Pogledajte kako Budžet+ pojednostavljuje ovaj posao.</p>
-        <a class="btn primary" href="../?tema={esc(slug)}#kontakt">Prijavite se za prezentaciju</a>
+        <a class="btn primary" href="../?tema={esc(slug)}#kontakt">Dogovorite kratak razgovor</a>
       </div>
       <section aria-labelledby="povezano"><h2 id="povezano">Povezana rešenja</h2><div class="related-links">{links}</div></section>
     </div></div>

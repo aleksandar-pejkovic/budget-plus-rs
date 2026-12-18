@@ -22,6 +22,18 @@ test('valid submission preserves JBKJS and fixes recipient / reply-to', async ()
   assert.equal(sent[0].replyTo, valid.email); assert.match(sent[0].text, /00123/);
   assert.equal(result.headers.get('Access-Control-Allow-Origin'), 'https://budzetplus.rs');
 });
+test('short ORIS conversation form is accepted without name, JBKJS, phone or note', async () => {
+  const { env, sent } = setup();
+  const data = { kind: 'presentation', org: 'Demo škola', email: 'demo@example.com', source: '/oris-izvoz-za-skole/', token: 'token-demo' };
+  assert.deepEqual(validateContact(data).fields, {});
+  const result = await handleContact(request(data), env, verified);
+  assert.equal(result.status, 200);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].replyTo, data.email);
+  assert.ok(sent[0].text.includes(data.source));
+  assert.ok(validateContact({ ...data, jbkjs: 'AB123' }).fields.jbkjs);
+});
+
 test('invalid form is rejected before verification or email', async () => {
   const { env, sent } = setup();
   const result = await handleContact(request({ ...valid, email: 'bad', jbkjs: 123 }), env, () => { throw new Error('must not verify'); });
@@ -94,7 +106,7 @@ test('email HTML is escaped and no user input enters the subject', async () => {
   const { env, sent } = setup();
   await handleContact(request({ ...valid, message: '<img src=x onerror=alert(1)>' }), env, verified);
   assert.ok(!sent[0].html.includes('<img')); assert.match(sent[0].html, /&lt;img/);
-  assert.equal(sent[0].subject, 'Prijava za Budžet+ prezentaciju');
+  assert.equal(sent[0].subject, 'Upit za kratak razgovor o programu Budžet+');
 });
 
 test('SMTP diagnostics classify failures without exposing private data or changing the public response', async t => {

@@ -14,9 +14,8 @@ export function validateContact(raw) {
   }
   data.kind = typeof raw.kind === 'string' ? raw.kind : '';
   if (!['presentation', 'question'].includes(data.kind)) fields.form = 'Izaberite vrstu upita.';
-  if (!data.name) fields.name = 'Unesite ime i prezime.';
   if (!data.org) fields.org = 'Unesite naziv škole.';
-  if (!/^\d{5}$/.test(data.jbkjs)) fields.jbkjs = 'JBKJS mora imati tačno pet cifara.';
+  if (data.jbkjs && !/^\d{5}$/.test(data.jbkjs)) fields.jbkjs = 'JBKJS mora imati tačno pet cifara.';
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(data.email)) fields.email = 'Unesite ispravnu email adresu.';
   if (data.kind === 'question' && !data.message) fields.message = 'Napišite pitanje koje želite da postavite.';
   if (data.source && !/^\/[a-z0-9/-]*$/.test(data.source)) fields.source = 'Neispravna stranica upita.';
