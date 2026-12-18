@@ -145,6 +145,8 @@ for (const width of [360, 1440]) {
     await page.goto('/');
     const cards = page.locator('#mogucnosti .capability');
     await expect(cards.locator('h3')).toHaveText(['Knjiženje', 'Plaćanje', 'Izveštaji']);
+    await expect(page.locator('#izvestaji')).toContainText('Obrazac IB (ranije Obrazac 5) i Obrazac BS (bilans stanja)');
+    await expect(page.locator('#izvestaji a[href="obrazac-5-ispfi/"]')).toHaveText(/Obrazac IB za ISPFI/);
     await expect(page.locator('.more-solutions a')).toHaveCount(4);
     await expect(page.locator('#demo-video')).toHaveCount(0);
     await expect(page.locator('#contact-form [required]')).toHaveCount(4);

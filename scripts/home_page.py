@@ -11,7 +11,7 @@ MODULES = [
         ("spiri-izvodi-skole", "SPIRI izvodi"), ("knjizenje-e-faktura-za-skole", "E-fakture"), ("iskra-obracuni-knjizenje", "ISKRA obračuni")]),
     ("spiri-placanja", "Plaćanje", "Pripremite jedan fajl za kumulativno plaćanje više e-faktura u SPIRI-ju ili koristite šablone za redovna plaćanja.", [
         ("spiri-kumulativno-placanje", "Kumulativno plaćanje"), ("rucni-unos-spiri-placanja", "Ručni unos i šabloni")]),
-    ("izvestaji", "Izveštaji", "Iz postojećih knjiženja pripremite ORIS izvoz i Obrazac IB (ranije Obrazac 5) za ISPFI.", [
+    ("izvestaji", "Izveštaji", "Iz postojećih knjiženja pripremite ORIS izvoz i obrasce za ISPFI: Obrazac IB (ranije Obrazac 5) i Obrazac BS (bilans stanja) za godišnji finansijski izveštaj.", [
         ("oris-izvoz-za-skole", "ORIS izvoz"), ("obrazac-5-ispfi", "Obrazac IB za ISPFI")]),
 ]
 
