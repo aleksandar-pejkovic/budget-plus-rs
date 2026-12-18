@@ -16,7 +16,10 @@ test('introduction and contact choices are visible on the first screen', async (
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('.hero h1')).toHaveText(/Završite knjiženje\s*ranije\./);
     await expect(page.locator('.hero-intro')).toContainText('Budžet+ priprema nalog.');
-    for (const selector of ['.hero h1', '.hero-intro', '.hero .btn.primary', '.hero .text-link', '.hero-phone a']) {
+    await expect(page.locator('.hero .cta-group a[href^="mailto:"]')).toHaveCount(0);
+    await expect(page.locator('.hero .cta-group a[href^="tel:"]')).toHaveCount(1);
+    await expect(page.locator('.hero-phone a')).toHaveAttribute('href', '#kontakt');
+    for (const selector of ['.hero h1', '.hero-intro', '.hero .btn.primary', '.hero-phone a']) {
       const box = await page.locator(selector).boundingBox();
       expect(box.y, `${width}: ${selector} starts on screen`).toBeGreaterThanOrEqual(0);
       expect(box.y + box.height, `${width}: ${selector} fits on screen`).toBeLessThanOrEqual(height);

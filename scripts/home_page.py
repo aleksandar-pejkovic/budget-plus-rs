@@ -46,7 +46,7 @@ def render_body():
   <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> Za računovođe u osnovnim i srednjim školama</p>
     <h1>Završite knjiženje<br><span>ranije.</span></h1>
     <div class="hero-intro"><p>Izaberite SPIRI izvod ili e-fakture koje želite da knjižite. Budžet+ priprema nalog. Učitajte ISKRA obračun i program ga proknjiži.</p></div>
-    <div class="cta-group"><a class="btn primary" href="tel:+381659170989">Pozovite nas <span aria-hidden="true">→</span></a><a class="text-link" href="mailto:aleksandar.pejkovic@budzetplus.rs">Pošaljite email</a></div>
+    <div class="cta-group"><a class="btn primary" href="tel:+381659170989">Pozovite nas <span aria-hidden="true">→</span></a></div>
     <p class="hero-phone"><a href="#kontakt">Kontakt forma</a></p>
   </div>
   <div class="trust-strip"><p>Razvija ga <strong>školski računovođa</strong> u saradnji sa kolegama iz struke.</p><p>Koristi ga <strong>više od 50 škola.</strong></p><p>Lokalna instalacija. <strong>Podaci ostaju u ustanovi.</strong></p></div>
